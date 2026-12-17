@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sandstone HQ</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><meta name="theme-color" content="#0f0b08">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#0f0b08;--card:#1c1510;--line:#33261b;--tx:#f7efe6;--mut:#a8957f;--a:#ff8a3d;--b:#ffcf5c;--ok:#4ade80;--bad:#ff5d5d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#2b1706,var(--bg) 55%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2{margin:0}h2{font-size:1.1rem}.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+.logo{font-weight:900;font-size:2.4rem;letter-spacing:-1px;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:200%}}@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes pl{50%{box-shadow:0 0 0 6px #4ade8000}}
+.sub{color:var(--mut);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:left;color:var(--tx);cursor:pointer;font:inherit;animation:up .5s both;transition:.2s}
+.role:nth-child(2){animation-delay:.08s}.role:nth-child(3){animation-delay:.16s}.role:nth-child(4){animation-delay:.24s}
+.role:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--a);box-shadow:0 12px 30px #ff8a3d33}
+.role b{display:block;font-size:1.3rem;margin-top:8px}.role span{color:var(--mut);font-size:.85rem}.em{font-size:2rem}
+input,select,button.btn{font:inherit;border-radius:12px;border:1px solid var(--line);background:#120d09;color:var(--tx);padding:11px 13px}
+input:focus,select:focus{outline:2px solid var(--a)}
+.btn{background:linear-gradient(90deg,var(--a),var(--b))!important;color:#1a0f05!important;font-weight:800;border:0!important;cursor:pointer;transition:.15s}
+.btn:hover{transform:scale(1.04)}.btn.ghost{background:transparent!important;color:var(--mut)!important;border:1px solid var(--line)!important;font-weight:600}.btn.red{background:var(--bad)!important;color:#fff!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;animation:up .4s both;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:130px}
+.err{color:var(--bad);margin-top:10px;min-height:1.2em}.ok{color:var(--ok)}.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:.85rem;color:var(--mut)}.stat b{display:block;font-size:1.7rem;color:var(--a)}
+.bar{height:10px;background:#120d09;border-radius:9px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .6s}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);animation:up .3s both}
+.task:last-child{border:0}.task .m{flex:1;min-width:0}.task .t{font-weight:600;word-break:break-word}.task.done .t{text-decoration:line-through;color:var(--mut)}
+.task small{display:block;color:var(--mut);margin-top:3px;word-break:break-word}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:.72rem;padding:3px 9px;border-radius:99px;background:#2b1d11;color:var(--b);margin-right:4px;display:inline-block}
+.p-high{background:#4a1a1a;color:#ff8a8a}.p-medium{background:#3d3210;color:var(--b)}.p-low{background:#12361f;color:var(--ok)}.late{background:var(--bad);color:#fff}.today{background:var(--a);color:#1a0f05}
+.chk{width:22px;height:22px;accent-color:var(--a);margin-top:2px}.sm{padding:5px 10px!important;font-size:.8rem}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.hide{display:none!important}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#55483a;margin-right:8px}.dot.on{background:var(--ok);box-shadow:0 0 0 0 #4ade80aa;animation:pl 1.6s infinite}
+.on-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.on-row:last-child{border:0}
+.chatfab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:linear-gradient(90deg,var(--a),var(--b));color:#1a0f05;border:0;border-radius:99px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #ff8a3d55;transition:.15s}.chatfab:hover{transform:scale(1.06)}.bdg{background:var(--bad);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:8px}.chatbox{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:30;width:min(380px,calc(100vw - 32px));height:min(520px,65vh);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--a);border-radius:18px;padding:14px;animation:up .25s both;box-shadow:0 20px 50px #000a}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#2b1d11;border:1px solid var(--a);padding:10px 14px;border-radius:14px;z-index:20;display:flex;gap:12px;align-items:center}.cm{background:#120d09;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.85rem}.msg{padding:6px 0;word-break:break-word}.msg small{display:inline;color:var(--mut)}
+a{color:var(--b)}@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+(()=>{
+const subs=[];let busy=0,peersK='',peersL=[];const peerCbs=[];
+const snap=(id,o)=>({id,exists:o!=null,data:()=>o||undefined,metadata:{fromCache:false,hasPendingWrites:false}});
+async function sync(){if(busy||document.hidden)return;try{const r=await fetch('/api/sync');if(!r.ok)return;const d=await r.json();
+ for(const s of subs){if(s.col){let a=d.cols[s.col];if(!a)continue;a=[...a];if(s.o)a.sort((x,y)=>(x[s.o[0]]>y[s.o[0]]?1:-1)*(s.o[1]==='desc'?-1:1));if(s.l)a=a.slice(0,s.l);const k=JSON.stringify(a);if(k!==s.k){s.k=k;s.cb({docs:a.map(o=>snap(String(o.id),o)),empty:!a.length,size:a.length,metadata:{fromCache:false}})}}
+ else{const o=d.docs[s.path];if(o===undefined)continue;const k=JSON.stringify(o);if(k!==s.k){s.k=k;s.cb(snap(s.path.split('/')[1],o))}}}
+ const pk=JSON.stringify(d.peers);if(pk!==peersK){peersK=pk;peersL=d.peers.map(x=>({presence:{role:x},isMe:false}));peerCbs.forEach(f=>f())}}catch(e){}}
+async function w(m,path,d){busy++;try{const r=await fetch('/api/doc/'+path,{method:m,headers:{'content-type':'application/json'},body:d?JSON.stringify(d):undefined});if(!r.ok)throw new Error('write failed')}catch(e){subs.forEach(s=>s.k='');throw e}finally{busy--;setTimeout(sync,150)}}
+const db={collection(n){const s={col:n,k:'',o:null,l:0,cb:null},q={orderBy(f,d){s.o=[f,d];return q},limit(x){s.l=x;return q},onSnapshot(cb){s.cb=cb;subs.push(s);sync();return()=>{}}};return q},
+ doc(path){return{set:d=>w('PUT',path,d),delete:()=>w('DELETE',path),onSnapshot(cb){subs.push({path,k:'',cb});sync();return()=>{}}}}};
+const room={presence:async()=>{},peers:()=>peersL,onPeers:cb=>{peerCbs.push(cb);return()=>{}}};
+const assets={async upload(f){const r=await fetch('/api/upload',{method:'POST',headers:{'content-type':f.type||'application/octet-stream','x-filename':encodeURIComponent(f.name||'file')},body:f});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Upload failed');return j},async delete(id){await fetch('/api/file/'+id,{method:'DELETE'});return{deleted:true}}};
+const downloads={async save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();return{status:'saved'}}};
+window.claude={use:async n=>({db,room,assets,downloads})[n]||null};
+window.pollAll=sync;window.pollReset=()=>subs.forEach(s=>s.k='');
+setInterval(sync,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+})();
+const DEF={glitch:'do not enter',justin:'user001',admin:'adminsandstone',visitor:'visitor'};
+const ROLES={glitch:['🕶️','Glitch','Team member'],justin:['⚡','Justin','Team member'],admin:['👑','Admin','Full control'],visitor:['👀','Visitor','Read only']};
+const RANK={high:0,medium:1,low:2};let log=[],chat=[],undo=null,openC=null,announce='',lateNote='';
+let tasks=[],pw={...DEF},contact={insta:'',email:''},seen={},role=null,pick=null,filter='all',editId=null,db=null,room=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ME=()=>role&&ROLES[role][1];
+function ld(k,d){if(!k.startsWith('ss_cs_'))return d;try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){if(!k.startsWith('ss_cs_'))return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+tasks=ld('ss_tasks',[]);pw={...DEF,...ld('ss_pw',{})};contact={...contact,...ld('ss_contact',{})};seen=ld('ss_seen',{});log=ld('ss_log',[]);chat=ld('ss_chat',[]);
+function putTask(t){sv('ss_tasks',tasks);if(db)db.doc('tasks/'+t.id).set(t).catch(()=>{})}
+function putSet(n,o){if(db)db.doc('settings/'+n).set(o).catch(()=>{})}
+async function boot(){
+ try{if(window.claude&&claude.use){db=await claude.use('db');room=await claude.use('room')}}catch(e){}
+ if(db){
+  db.collection('tasks').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;tasks=s.docs.map(d=>d.data());sv('ss_tasks',tasks);if(role)renderList()},()=>{});
+  db.doc('settings/contact').onSnapshot(s=>{if(s.exists){contact={...contact,...s.data()};sv('ss_contact',contact);if(role)renderList()}},()=>{});
+  db.doc('settings/announce').onSnapshot(s=>{announce=s.exists?String(s.data().text||''):'';if(role)renderAnn()},()=>{});
+  db.doc('settings/seen').onSnapshot(s=>{if(s.exists){seen=s.data();sv('ss_seen',seen);if(role)renderOnline()}},()=>{});
+ }
+ if(db)db.collection('log').orderBy('t','desc').limit(100).onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;log=s.docs.map(d=>d.data());sv('ss_log',log);if(role==='admin')renderLog()},()=>{});
+ if(db)db.collection('chat').orderBy('t','desc').limit(100).onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;chat=s.docs.map(d=>d.data()).reverse();sv('ss_chat',chat);if(role)renderChat()},()=>{});
+ if(room)room.onPeers(()=>{if(role)renderOnline()},()=>{});
+}
+function head(sub){return `<h1 class="logo">SANDSTONE</h1><p class="sub">${sub}</p>`}
+function home(){if(role){fetch('/api/logout',{method:'POST'}).catch(()=>{});pollReset()}role=null;tasks=[];chat=[];log=[];seen={};announce='';lateNote='';undo=null;openC=null;if($('#toast'))$('#toast').classList.add('hide');pick=null;editId=null;$('#app').innerHTML=head('Choose your role to continue')+`<div class="grid">`+Object.entries(ROLES).map(([k,v])=>`<button class="role" onclick="ask('${k}')"><span class="em">${v[0]}</span><b>${v[1]}</b><span>${v[2]}</span></button>`).join('')+`</div>`}
+function ask(k){pick=k;$('#app').innerHTML=head('Welcome, '+ROLES[k][1])+`<div class="panel" id="box"><div class="row"><input id="p" type="password" placeholder="Enter password"><button class="btn" onclick="login()">Enter</button><button class="btn ghost" onclick="home()">Back</button></div><div class="err" id="e"></div></div>`;$('#p').focus();$('#p').addEventListener('keydown',e=>{if(e.key==='Enter')login()})}
+async function login(){const b=$('#box'),e=$('#e');e.textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:pick,password:$('#p').value})});const j=await r.json().catch(()=>({}));if(r.ok)enter(j.role);else{e.textContent=j.error||'Wrong password. Try again.';b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}catch(x){e.textContent='Network error. Try again.'}}
+function enter(r){role=r;pollAll();view();loginNotice()}
+const mine=t=>role==='admin'||t.who===ME();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'});
+function view(){
+ const adm=role==='admin',vis=role==='visitor';
+ $('#app').innerHTML=`<div class="top"><div><h1 class="logo" style="font-size:1.8rem">SANDSTONE HQ</h1><span class="tag">${ROLES[role][0]} ${ROLES[role][1]}</span></div><button class="btn ghost" onclick="home()">Log out</button></div>
+ <div id="an"></div><div class="stats" id="st"></div><div class="bar"><i id="pb"></i></div>
+ ${vis?'':`<div class="panel"><h2 style="margin-bottom:10px" id="ft">Add a task</h2><div class="row"><input id="nt" placeholder="Task title"><select id="nw" ${adm?'':'disabled'}>${(adm?['Glitch','Justin']:[ME()]).map(w=>`<option>${w}</option>`).join('')}</select><select id="np"><option value="high">🔴 High</option><option value="medium" selected>🟡 Medium</option><option value="low">🟢 Low</option></select><input id="nd" type="date" min="${today()}"><select id="nr"><option value="">🔁 No repeat</option><option value="daily">Repeat daily</option><option value="weekly">Repeat weekly</option><option value="monthly">Repeat monthly</option></select></div><div class="row" style="margin-top:10px"><input id="nn" placeholder="Notes (optional)"><button class="btn" id="sb" onclick="add()">Add task</button><button class="btn ghost hide" id="cb" onclick="cancelEdit()">Cancel</button></div></div>
+ <div class="panel"><div class="row"><input id="q" placeholder="🔍 Search tasks" oninput="renderList()"><select id="so" onchange="renderList()"><option value="due">Sort: due date</option><option value="pri">Sort: priority</option><option value="new">Sort: newest</option></select><button class="btn ghost sm" onclick="exportData()">⬇ Backup</button></div><div class="tabs" style="margin-top:10px">${['all','pending','done'].map(f=>`<button class="btn ${filter===f?'':'ghost'} sm" onclick="filter='${f}';view()">${f}</button>`).join('')}</div></div>`}
+ <div class="panel"><h2 style="margin-bottom:6px">${vis?'Completed tasks':adm?'All tasks':'My tasks'}</h2><div id="ls"></div></div>
+ ${vis?'':CHAT}<div id="ct"></div>
+ ${adm?`<div class="panel"><h2 style="margin-bottom:8px">🟢 Who is online</h2><div id="on"></div></div>
+ <div class="panel"><h2 style="margin-bottom:10px">Contact info (shown to visitors)</h2><div class="row"><input id="ci" placeholder="Instagram handle" value="${esc(contact.insta)}"><input id="ce" placeholder="Email" value="${esc(contact.email)}"><button class="btn" onclick="saveContact()">Save</button></div></div>
+ <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>📜 Activity log</h2><button class="btn ghost sm" onclick="clearLog()">Clear log</button></div><div id="lg" style="max-height:320px;overflow-y:auto"></div></div>
+ <div class="panel"><h2 style="margin-bottom:10px">📢 Announcement</h2><div class="row"><input id="ain" maxlength="300" placeholder="Message everyone will see at the top" value="${esc(announce)}"><button class="btn" onclick="postAnn()">Post</button><button class="btn ghost" onclick="postAnn(1)">Remove</button></div></div>
+ <div class="panel"><h2 style="margin-bottom:8px">📊 Weekly summary</h2><div id="wk"></div></div>
+ <div class="panel"><h2 style="margin-bottom:10px">Admin commands</h2><div class="row"><select id="pr">${Object.keys(DEF).map(k=>`<option>${k}</option>`).join('')}</select><input id="pn" placeholder="New password"><button class="btn" onclick="setpw()">Change password</button></div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="resetpw()">Reset all passwords</button><button class="btn ghost" onclick="clrDone()">Clear completed</button><button class="btn ghost" onclick="clearChat()">Clear chat</button><button class="btn red" onclick="clr()" id="cl">Clear all tasks</button></div><div class="err" id="ae"></div></div>`:''}`;
+ renderList();renderChat();if(adm){renderOnline();renderLog()}
+}
+function renderList(){const fa=document.activeElement,kp=fa&&fa.id==='cmi'?{v:fa.value}:null;renderList0();renderWeek();renderAnn();if(kp&&$('#cmi')){$('#cmi').value=kp.v;$('#cmi').focus()}}
+function renderList0(){
+ const vis=role==='visitor',td=today();let base=vis?tasks.filter(t=>t.done):tasks.filter(mine);
+ const done=base.filter(t=>t.done).length,late=base.filter(t=>!t.done&&t.due&&t.due<td).length,pct=base.length?Math.round(done/base.length*100):0;
+ $('#st').innerHTML=vis?`<div class="stat"><b>${base.length}</b>Completed</div>`:`<div class="stat"><b>${base.length}</b>Total</div><div class="stat"><b>${done}</b>Done</div><div class="stat"><b>${base.length-done}</b>Pending</div><div class="stat"><b style="color:var(--bad)">${late}</b>Overdue</div>`;
+ const pb=$('#pb');if(pb)pb.style.width=(vis?100:pct)+'%';
+ let l=base;if(!vis){l=l.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));const q=($('#q')||{value:''}).value.toLowerCase();if(q)l=l.filter(t=>(t.title+' '+(t.notes||'')+' '+t.who).toLowerCase().includes(q));
+  const so=($('#so')||{value:'due'}).value;l=[...l].sort((a,b)=>so==='pri'?RANK[a.pri]-RANK[b.pri]:so==='new'?b.id-a.id:(a.due||'9999').localeCompare(b.due||'9999'))}
+ $('#ls').innerHTML=l.length?l.map(t=>{const od=!t.done&&t.due&&t.due<td,dt=!t.done&&t.due===td;
+  return `<div class="task ${t.done?'done':''}">${vis?'✅':`<input type="checkbox" class="chk" ${t.done?'checked':''} onchange="tog(${t.id})">`}<div class="m"><div class="t">${esc(t.title)}</div><div style="margin-top:4px">${role==='admin'||vis?`<span class="tag">${esc(t.who)}</span>`:''}<span class="tag p-${esc(t.pri)}">${esc(t.pri)}</span>${t.due?`<span class="tag ${od?'late':dt?'today':''}">${od?'overdue · ':dt?'due today · ':'due '}${esc(fd(t.due))}</span>`:''}${t.rep?`<span class="tag">🔁 ${esc(t.rep)}</span>`:''}${t.done&&t.doneAt?`<span class="tag">done ${esc(fd(new Date(t.doneAt).toISOString().slice(0,10)))}</span>`:''}</div>${t.notes?`<small>${esc(t.notes)}</small>`:''}${vis?'':`<div class="acts"><button class="btn ghost sm" onclick="togC(${t.id})">💬 ${(t.comments||[]).length}</button><button class="btn ghost sm" onclick="edit(${t.id})">Edit</button><button class="btn red sm" onclick="del(${t.id})">Delete</button></div>${openC===t.id?cmBox(t):''}`}</div></div>`}).join(''):'<p class="sub">Nothing here yet.</p>';
+ const c=$('#ct');if(c)c.innerHTML=vis?`<div class="panel"><h2 style="margin-bottom:8px">Contact</h2>${contact.insta||contact.email?`${contact.insta?`<p>📸 Instagram: <a href="https://instagram.com/${encodeURIComponent(contact.insta.replace(/^@/,''))}" target="_blank" rel="noopener">@${esc(contact.insta.replace(/^@/,''))}</a></p>`:''}${contact.email?`<p>✉️ Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></p>`:''}`:'<p class="sub">Contact details coming soon.</p>'}</div>`:''}
+function renderOnline(){
+ const el=$('#on');if(!el)return;const ps=room?room.peers():[];
+ el.innerHTML=Object.keys(ROLES).map(k=>{const n=ps.filter(p=>p.presence&&p.presence.role===k).length,on=n>0||role===k;
+  return `<div class="on-row"><span><span class="dot ${on?'on':''}"></span>${ROLES[k][1]}${role===k?' (you)':''}</span><span class="sub" style="margin:0">${on?'online'+(n>1?' ×'+n:''):seen[k]?'last seen '+esc(new Date(seen[k]).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'never logged in'}</span></div>`}).join('')+(room?'':'<p class="sub">Live presence is unavailable here, so only last-seen times show.</p>');
+}
+function add(){const t=$('#nt').value.trim();if(!t){$('#nt').focus();return}
+ const o={title:t,who:$('#nw').value,pri:$('#np').value,due:$('#nd').value,notes:$('#nn').value.trim(),rep:$('#nr').value};
+ if(editId){const x=tasks.find(a=>a.id===editId);if(x){Object.assign(x,o);putTask(x);addLog(`edited task “${t}” (${o.who})`)}editId=null}
+ else{const x={id:Date.now(),done:false,created:Date.now(),...o};tasks.push(x);putTask(x);addLog(`added task “${t}” (${o.who}, ${o.pri})`)}
+ view()}
+function edit(id){const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;$('#nt').value=t.title;$('#nw').value=t.who;$('#np').value=t.pri;$('#nd').value=t.due||'';$('#nn').value=t.notes||'';$('#nr').value=t.rep||'';$('#ft').textContent='Edit task';$('#sb').textContent='Save changes';$('#cb').classList.remove('hide');$('#nt').focus();scrollTo({top:0,behavior:'smooth'})}
+function cancelEdit(){editId=null;view()}
+function tog(id){const t=tasks.find(x=>x.id===id);if(t&&mine(t)){t.done=!t.done;t.doneAt=t.done?Date.now():null;if(t.done&&t.rep&&!t.spawned){t.spawned=true;const nx={...t,id:Date.now()+1,done:false,doneAt:null,spawned:false,comments:[],due:nextDue(t),created:Date.now()};tasks.push(nx);putTask(nx);addLog(`repeat (${t.rep}) created for “${t.title}”`)}putTask(t);addLog(`${t.done?'completed':'reopened'} task “${t.title}” (${t.who})`);renderList()}}
+function del(id){const t=tasks.find(x=>x.id===id);if(!t||!mine(t))return;showUndo([t],'Task deleted');addLog(`deleted task “${t.title}” (${t.who})`);tasks=tasks.filter(x=>x.id!==id);sv('ss_tasks',tasks);if(db)db.doc('tasks/'+id).delete().catch(()=>{});renderList()}
+function saveContact(){contact={insta:$('#ci').value.trim(),email:$('#ce').value.trim()};sv('ss_contact',contact);putSet('contact',contact);addLog('updated contact info');msg('Contact info saved')}
+function msg(m,bad){const e=$('#ae');e.className='err '+(bad?'':'ok');e.textContent=m}
+async function setpw(){const v=$('#pn').value.trim(),r0=$('#pr').value;if(v.length<6)return msg('Use at least 6 characters.',1);const r=await fetch('/api/password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:r0,password:v})});if(r.ok){$('#pn').value='';msg('Password updated for '+r0)}else msg('Could not update password.',1)}
+async function resetpw(){const r=await fetch('/api/reset-passwords',{method:'POST'});msg(r.ok?'All passwords reset to the starting defaults':'Could not reset',!r.ok)}
+function addLog(a,by){const e={id:Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),by:by||(role?ME():'Unknown'),a};log=[e,...log].slice(0,200);sv('ss_log',log);if(db)db.doc('log/'+e.id).set(e).catch(()=>{});if(role==='admin')renderLog()}
+function renderLog(){const el=$('#lg');if(!el)return;el.innerHTML=log.length?log.slice(0,100).map(e=>`<div class="on-row" style="gap:12px"><span><b>${esc(e.by)}</b> ${esc(e.a)}</span><span class="sub" style="margin:0;white-space:nowrap">${esc(new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span></div>`).join(''):'<p class="sub">No activity yet.</p>'}
+function clearLog(){log.forEach(e=>{if(db)db.doc('log/'+e.id).delete().catch(()=>{})});log=[];sv('ss_log',log);renderLog()}
+const CHAT=`<button class="chatfab" onclick="togChat()">💬 Chat<span id="cbd" class="bdg hide"></span></button><div class="chatbox hide" id="cx"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>💬 Team chat</h2><button class="btn ghost sm" onclick="togChat()">✕</button></div><div id="chm" style="flex:1;overflow-y:auto"></div><div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn ghost sm" title="Attach files, photos or videos" onclick="$('#cfi').click()">📎</button><input type="file" id="cfi" class="hide" multiple onchange="attach(this)"><input id="chi" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn sm" onclick="sendChat()">Send</button></div><div class="sub" id="cst" style="margin:6px 0 0;font-size:.75rem"></div></div>`;
+const fmtSize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round((n||0)/1024))+' KB';
+function fileHtml(f){if(!f||!f.url||!(f.url.startsWith('/api/file/')))return'';const u=esc(f.url),n=esc(f.name||'file'),ty=String(f.type||'');if(ty.startsWith('image/'))return`<br><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${n}" style="max-width:100%;border-radius:10px;margin-top:4px"></a>`;if(ty.startsWith('video/'))return`<br><video src="${u}" controls preload="metadata" style="max-width:100%;border-radius:10px;margin-top:4px"></video>`;return`<br><a class="tag" href="${u}" target="_blank" rel="noopener">📎 ${n} · ${esc(fmtSize(f.size))}</a>`}
+function markSeen(){sv('ss_cs_'+role,Date.now())}
+function badge(){const b=$('#cbd'),x=$('#cx');if(!b||!x)return;if(!x.classList.contains('hide')){markSeen();b.classList.add('hide');return}const last=ld('ss_cs_'+role,0),n=chat.filter(m=>m.t>last&&m.by!==ME()).length;b.textContent=n;b.classList.toggle('hide',!n)}
+function togChat(){const x=$('#cx');x.classList.toggle('hide');if(!x.classList.contains('hide')){markSeen();renderChat();setTimeout(()=>{const m=$('#chm');m.scrollTop=m.scrollHeight;$('#chi').focus()},50)}else badge()}
+const linkify=t=>esc(t).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+let dmArm=null;
+async function delMsg(id,btn){const mm=chat.find(x=>x.id===id);if(!mm||(role!=='admin'&&mm.by!==ME()))return;if(dmArm!==id){dmArm=id;btn.textContent='Click again to confirm';setTimeout(()=>{dmArm=null;if(btn.isConnected)btn.textContent='🗑 Delete'},3000);return}dmArm=null;const m=chat.find(x=>x.id===id);if(!m)return;chat=chat.filter(x=>x.id!==id);sv('ss_chat',chat);if(db)db.doc('chat/'+id).delete().catch(()=>{});addLog('deleted a chat message from '+m.by+(m.file?' (file: '+m.file.name+')':''));renderChat();if(m.file&&String(m.file.url).startsWith('/api/file/')){try{const A=await claude.use('assets');if(A)await A.delete(m.file.url.slice(10))}catch(e){}}}
+function postMsg(text,file){const e={id:Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),by:ME(),text,...(file?{file}:{})};chat=[...chat,e].slice(-100);sv('ss_chat',chat);if(db)db.doc('chat/'+e.id).set(e).catch(()=>{});renderChat()}
+async function attach(inp){const fs=[...inp.files],st=$('#cst');inp.value='';if(!fs.length)return;let A=null;try{A=window.claude&&await claude.use('assets')}catch(e){}if(!A){st.textContent='File upload is not available for your account on this page.';return}for(const f of fs){st.textContent='Uploading '+f.name+'…';try{const r=await A.upload(f);postMsg('',{url:r.url,name:f.name,type:r.contentType||f.type,size:r.sizeBytes});st.textContent=''}catch(e){st.textContent='Could not upload '+f.name+': '+((e&&e.message)||'unsupported type or too large')}}}
+function renderChat(){const el=$('#chm');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<60||!el.children.length;el.innerHTML=chat.length?chat.map(m=>`<div class="msg"><b style="color:${m.by==='Admin'?'var(--b)':'var(--a)'}">${esc(m.by)}</b> <small>${esc(new Date(m.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small>${m.text?'<br>'+linkify(m.text):''}${fileHtml(m.file)}${(role==='admin'||m.by===ME())?`<br><button class="btn ghost sm" onclick="delMsg('${esc(m.id)}',this)">🗑 Delete</button>`:''}</div>`).join(''):'<p class="sub">No messages yet. Say hi 👋</p>';if(near)el.scrollTop=el.scrollHeight;badge()}
+function sendChat(){const i=$('#chi'),v=i.value.trim().slice(0,500);if(!v)return;const e={id:Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),by:ME(),text:v};chat=[...chat,e].slice(-100);sv('ss_chat',chat);if(db)db.doc('chat/'+e.id).set(e).catch(()=>{});i.value='';renderChat()}
+function cmBox(t){return `<div class="cm">${(t.comments||[]).map(c=>`<div class="msg"><b>${esc(c.by)}</b> <small>${esc(new Date(c.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small><br>${esc(c.text)}</div>`).join('')||'<small>No comments yet.</small>'}<div class="row" style="margin-top:8px"><input id="cmi" placeholder="Write a comment" onkeydown="if(event.key==='Enter')postC(${t.id})"><button class="btn sm" onclick="postC(${t.id})">Post</button></div></div>`}
+function togC(id){openC=openC===id?null:id;renderList();const i=$('#cmi');if(i)i.focus()}
+function postC(id){const t=tasks.find(x=>x.id===id),i=$('#cmi');if(!t||!i||!mine(t))return;const v=i.value.trim().slice(0,400);if(!v)return;t.comments=[...(t.comments||[]),{by:ME(),t:Date.now(),text:v}];putTask(t);addLog(`commented on “${t.title}”`);renderList();const n=$('#cmi');if(n)n.focus()}
+function nextDue(t){const b=t.due&&t.due>today()?t.due:today(),d=new Date(b+'T00:00');if(t.rep==='daily')d.setDate(d.getDate()+1);else if(t.rep==='weekly')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function showUndo(l,m){if(!l.length)return;undo=l.map(x=>({...x}));let b=$('#toast');if(!b){b=document.createElement('div');b.id='toast';b.className='toast';document.body.appendChild(b)}b.innerHTML=esc(m)+' <button class="btn sm" onclick="doUndo()">Undo</button>';b.classList.remove('hide');clearTimeout(window._ut);window._ut=setTimeout(()=>{b.classList.add('hide');undo=null},10000)}
+function doUndo(){if(!undo)return;undo.forEach(t=>{tasks.push(t);putTask(t)});addLog('restored '+undo.length+' task(s) with undo');undo=null;$('#toast').classList.add('hide');renderList()}
+async function exportData(){const adm=role==='admin',text=JSON.stringify({exported:new Date().toISOString(),by:ME(),tasks:tasks.filter(mine),...(adm?{contact,log,chat}:{})},null,2),fn='sandstone-backup-'+today()+'.json';try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:fn,data:text});addLog('downloaded a backup');return}}catch(e){if(e&&e.code==='declined')return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=fn;a.click()}
+function rm(f){showUndo(tasks.filter(f),'Tasks cleared');tasks.filter(f).forEach(t=>{if(db)db.doc('tasks/'+t.id).delete().catch(()=>{})});tasks=tasks.filter(t=>!f(t));sv('ss_tasks',tasks);renderList()}
+function clrDone(){addLog('cleared all completed tasks');rm(t=>t.done);msg('Completed tasks cleared')}
+let armed=false;function clr(){const b=$('#cl');if(!armed){armed=true;b.textContent='Click again to confirm';setTimeout(()=>{armed=false;if($('#cl'))$('#cl').textContent='Clear all tasks'},3000)}else{armed=false;addLog('cleared ALL tasks');rm(()=>true);b.textContent='Clear all tasks'}}
+function renderAnn(){const e=$('#an');if(!e)return;e.innerHTML=(lateNote?`<div class="panel" style="border-color:var(--bad)">⚠️ ${esc(lateNote)}</div>`:'')+(announce?`<div class="panel" style="border-color:var(--a)">📢 ${esc(announce)}</div>`:'')}
+function postAnn(c){const text=c?'':$('#ain').value.trim().slice(0,300);db.doc('settings/announce').set({text}).then(()=>{announce=text;renderAnn();if(c)$('#ain').value='';addLog(c?'removed the announcement':'posted an announcement')}).catch(()=>msg('Could not post',1))}
+function renderWeek(){const el=$('#wk');if(!el)return;const w=Date.now()-6048e5,td=today();el.innerHTML=['Glitch','Justin'].map(n=>{const l=tasks.filter(t=>t.who===n);return `<div class="on-row"><span><b>${n}</b></span><span class="sub" style="margin:0">${l.filter(t=>t.done&&t.doneAt>w).length} done this week · ${l.filter(t=>!t.done).length} pending · ${l.filter(t=>!t.done&&t.due&&t.due<td).length} overdue</span></div>`}).join('')}
+function loginNotice(){setTimeout(()=>{if(role==='visitor')return;const td=today(),n=tasks.filter(t=>mine(t)&&!t.done&&t.due&&t.due<td).length;lateNote=n?`You have ${n} overdue task${n>1?'s':''}`:'';renderAnn()},1500)}
+let cca=false;async function clearChat(){const b=event.target;if(!cca){cca=true;b.textContent='Click again to confirm';setTimeout(()=>{cca=false;b.textContent='Clear chat'},3000);return}cca=false;b.textContent='Clear chat';await fetch('/api/col/chat',{method:'DELETE'});chat=[];renderChat();addLog('cleared the team chat')}
+function restore(){fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.role)enter(j.role)}).catch(()=>{})}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+home();boot().then(restore);
+</script></body></html>
